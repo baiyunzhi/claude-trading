@@ -1,0 +1,56 @@
+{
+  "_comment": "claude系统交易 — 职业级期货回测配置",
+  "initial_equity": 500000,
+  "risk_per_trade": 2500,
+  "max_risk_pct": 0.005,
+  "max_portfolio_risk_pct": 0.02,
+  "margin_rate": 0.12,
+  "max_open_positions": 6,
+  "force_close_on_end": true,
+
+  "atr_period": 14,
+  "atr_stop_mult": 2.5,
+
+  "改善1_成交量确认": "突破K线成交量须≥20日均量×volume_breakout_ratio",
+  "volume_breakout_ratio": 1.5,
+  "min_body_atr_ratio": 0.6,
+
+  "改善2_结构止损": "止损放在前摆动点外侧，而非固定ATR倍数",
+  "use_structure_stop": true,
+  "structure_stop_buffer_atr": 0.3,
+
+  "改善3_分批止盈": "1.5R平50%，剩余追踪",
+  "partial_exit_r": 2.0,
+  "partial_exit_ratio": 0.5,
+  "trailing_start_r": 2.5,
+  "trailing_atr_mult": 2.5,
+  "breakeven_r": 1.0,
+
+  "改善4_ADX过滤": "ADX<25时不开新仓",
+  "min_adx": 22,
+  "改善4_布林带宽度": "波动率低位不交易",
+  "min_bb_width_pct": 0.05,
+
+  "改善5_板块风险": "同板块最多2个同向仓，板块总风险≤3%",
+  "max_sector_same_direction": 2,
+  "max_sector_risk_pct": 0.03,
+
+  "改善6_滑点模型": "开仓0.5tick，止损出场2tick惩罚",
+  "entry_slippage_ticks": 0.5,
+  "stop_slippage_ticks": 2.0,
+  "commission_per_contract": 3.0,
+
+  "改善7_时间止损": "持仓超过N根K线且浮盈不足0.5R主动平仓",
+  "time_stop_bars": 30,
+  "time_stop_min_r": 0.3,
+
+  "use_trend_filter": true,
+  "use_dow_theory": true,
+  "use_dow_theory_exit": false,
+  "allowed_dow_states": ["BULL_CONFIRMED", "BULL_PULLBACK"],
+  "allow_short": true,
+  "allowed_bear_states": ["BEAR_CONFIRMED", "BEAR_PULLBACK"],
+
+  "data_path": "data/raw/china_futures_bars.csv",
+  "contract_multiplier": 10
+}
