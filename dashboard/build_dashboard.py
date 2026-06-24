@@ -660,7 +660,7 @@ function buildStatGrid() {{
   grid.innerHTML = items.map(([label,val,isPos]) => `
     <div class="stat-cell">
       <div class="stat-label">${{label}}</div>
-      <div class="stat-value ${{isPos===true?'pos':isPos===false?'neg'}}">
+      <div class="stat-value ${{isPos===true?'pos':isPos===false?'neg':''}}">
         ${{val}}
       </div>
     </div>
